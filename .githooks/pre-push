@@ -4,11 +4,31 @@ remote_name="$1"
 remote_url="$2"
 canonical_url=$(printf '%s' "$remote_url" | tr '[:upper:]' '[:lower:]')
 case "$canonical_url" in
-  *://*) canonical_url="${canonical_url#*://}" ;;
-esac
-canonical_url="${canonical_url#*@}"
-case "$canonical_url" in
-  github.com:*) canonical_url="github.com/${canonical_url#github.com:}" ;;
+  https://*|ssh://*)
+    remote_rest="${canonical_url#*://}"
+    remote_authority="${remote_rest%%/*}"
+    remote_path="${remote_rest#*/}"
+    case "$remote_authority" in
+      *@*) remote_authority="${remote_authority##*@}" ;;
+    esac
+    case "$remote_authority" in
+      github.com|github.com:22|github.com:443) ;;
+      *) echo "Bloqueado: host/porta do remote não é github.com autorizado." >&2; exit 1 ;;
+    esac
+    case "$remote_path" in
+      @*|*@*) echo "Bloqueado: caminho de remote inválido." >&2; exit 1 ;;
+    esac
+    canonical_url="github.com/$remote_path"
+    ;;
+  git@github.com:*|github.com:*)
+    remote_rest="${canonical_url#*@}"
+    remote_path="${remote_rest#github.com:}"
+    canonical_url="github.com/$remote_path"
+    ;;
+  *)
+    echo "Bloqueado: esquema/formato do remote não é HTTPS ou SSH autorizado." >&2
+    exit 1
+    ;;
 esac
 canonical_url="${canonical_url%/}"
 canonical_url="${canonical_url%.git}"

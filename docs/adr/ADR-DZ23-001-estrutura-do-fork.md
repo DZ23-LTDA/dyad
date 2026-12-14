@@ -5,9 +5,10 @@ Status: ACEITO PARA F0.1 · Data: 2026-12-14
 ## Contexto
 
 O produto será construído sobre o fork `DZ23-LTDA/dyad`, preservando a
-possibilidade de sincronização com `dyad-sh/dyad`. Os artefatos de governança
-da DZ23 ficam na pasta de trabalho, enquanto o checkout do produto fica em
-`app/`. Parallax e RTK permanecem fora do checkout do produto até as fases de
+possibilidade de sincronização com `dyad-sh/dyad`. A fonte de verdade da
+autorização do dono fica fora do checkout. O checkout contém somente registros
+sanitizados exigidos pelo Goal, sem caminhos pessoais, credenciais ou dados
+pessoais. Parallax e RTK permanecem fora do checkout do produto até as fases de
 inventário e integração previstas no Goal.
 
 ## Decisão
@@ -34,3 +35,7 @@ EVIDENCE: `git remote -v`, `git rev-parse HEAD`, refs de `origin/main` e
 - O fork pode receber alterações DZ23 sem contaminar a `main` espelho.
 - A sincronização futura deve comparar o SHA do upstream e os patches listados.
 - O Parallax não é mesclado durante F0.1.
+- A autorização de auditoria não concede aprovação de parecer: ela apenas
+  autoriza o envio do diff sanitizado. Elegibilidade, custo e execução seguem
+  as condições do plano e ficam registrados em `pendencias-dono.md` quando
+  dependerem de decisão humana.

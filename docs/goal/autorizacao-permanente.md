@@ -2,18 +2,18 @@
 
 **Data:** 14/12/2026
 **Dono:** DZ23 (o titular da conta deste computador)
-**Origem:** instrução do dono no chat em 14/12/2026: "de autorização completa pra ele executar e só para quando estiver 10/10 completo".
+**Origem:** autorização escrita do dono registrada fora do repositório em 14/12/2026.
 **Validade:** até o MVP atingir 10/10 conforme a seção 1 do `GOAL_COMPLETO.md`, ou até o dono revogar por escrito.
-**Onde registrar no repositório:** copiar este arquivo para `app/docs/goal/autorizacao-permanente.md` e para `app/docs/goal/autorizacao-auditores.md` no primeiro commit da próxima fatia.
+**Fonte de verdade:** o arquivo original fora do checkout do produto; esta cópia é um registro sanitizado com hash conferido.
 
 ## O que está autorizado sem nova pergunta
 
-1. **Envio aos auditores:** enviar diffs, documentos e evidências deste projeto (repositório `DZ23-LTDA/dyad`, branches `dz23/*`, e documentos em `C:\Users\lmpra\Documents\Codex\dyad`) para auditoria pelo **DeepSeek (API do DeepSeek)**, pelo **Gemini (API do Gemini)** e pelo **Qwen (API do Qwen, `DZ23_REVIEWER=qwen`, modelo Qwen confirmado no parecer)**, em todos os lotes do `GOAL_COMPLETO.md`. Condição: o conteúdo enviado passa antes pelo filtro de segredos e não contém dados pessoais nem credenciais.
-2. **Git e GitHub:** criar branches `dz23/*`, commitar, fazer push para `https://github.com/DZ23-LTDA/dyad`, abrir PRs para `dz23/main` e integrar depois da auditoria aprovada (seção 4 do `GOAL_COMPLETO.md`). Continua proibido: push na `main`, `--force`, pular hooks.
-3. **VMs:** criar, configurar, fazer checkpoint e apagar VMs no Hyper-V desta máquina a partir de `C:\Users\lmpra\Downloads\Windows11_Client_x64_pt-br_26300_9457.iso`, para as provas do F0.8 e os testes do F6.4. Só VMs criadas pelo próprio Codex para este projeto podem ser apagadas.
-4. **Decisões pendentes (DP-01 a DP-09):** aplicar a **alternativa padrão** da seção 5 do plano e seguir, registrando em `docs/goal/pendencias-dono.md`. O dono pode trocar qualquer uma depois.
-5. **Rotas de provedor por chave de API:** cada rota por **chave de API oficial** (DeepSeek, OpenAI, Qwen/Model Studio, Gemini, OpenRouter) cujo parecer de elegibilidade (F0.7) conclua **"favorável" sem condições** fica aprovada pelo dono (`ELEGIBILIDADE_APROVADA`) no momento em que o parecer for concluído e auditado. Rotas por **assinatura ou OAuth** (Claude Code, ChatGPT, Copilot, Qwen Code) e qualquer parecer "com condições" ou com dúvida jurídica ficam pendentes para o dono.
-6. **Portões de fase:** avançar para a fase seguinte sobre **portão técnico** (todos os critérios técnicos APROVADOS e os dois auditores sem crítico ou alto). As assinaturas formais do dono ficam reunidas para o final.
+1. **Envio aos auditores:** enviar somente o diff delimitado da fatia, após filtro de segredos e PII, para **DeepSeek**, **Gemini** ou **Qwen** conforme a configuração registrada no parecer. Não enviar o diretório de trabalho inteiro, arquivos não relacionados, credenciais ou dados pessoais.
+2. **Git e GitHub:** criar branches `dz23/*`, commitar, fazer push para o fork `DZ23-LTDA/dyad`, abrir PRs para `dz23/main` e integrar depois da auditoria aprovada. Continua proibido: push na `main`, `--force`, pular hooks ou enviar ao upstream original.
+3. **VMs:** criar, configurar, fazer checkpoint e apagar somente VMs identificadas por inventário persistente deste projeto, com prefixo reservado e hash da ISO registrado. A ISO é referenciada como `<ISO_WINDOWS_11_F0>` nos artefatos enviados.
+4. **Decisões pendentes (DP-01 a DP-09):** aplicar a **alternativa padrão** da seção 5 do plano e seguir, registrando em `docs/goal/pendencias-dono.md` como decisão padrão aplicada e aguardando confirmação. Isso não simula parecer jurídico nem aprovação de produção.
+5. **Rotas de provedor por chave de API:** esta é uma **pré-autorização expressa do dono** para uso de uma rota por chave de API oficial somente depois de o parecer F0.7 ser favorável sem condições, ser auditado pelos dois revisores independentes e a reserva de custo estar dentro do teto. O Codex não pode fabricar parecer, alterar o parecer ou chamar rotas com condições, dúvida jurídica, assinatura ou OAuth.
+6. **Portões de fase:** avançar sobre **portão técnico** quando os critérios técnicos e as duas auditorias estiverem aprovados, registrando as assinaturas formais e pendências humanas para o fechamento final. Isso não declara o MVP lançado nem substitui a homologação independente.
 7. **Dependências e ferramentas:** instalar dependências do projeto dentro da pasta do projeto, com lockfile; ferramentas de desenvolvimento só no escopo do usuário, sem alterar o PATH global nem configurações do sistema.
 
 ## Gasto com provedores (chamadas reais no produto, fora as auditorias)

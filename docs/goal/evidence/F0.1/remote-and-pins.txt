@@ -1,7 +1,7 @@
 F0.1 — Repositório e origem única
 Data: 2026-12-14
 
-EVIDENCE: git clone https://github.com/DZ23-LTDA/dyad.git app -> exit 0
+EVIDENCE: git clone https://github.com/dz23-ltda/dyad.git app -> exit 0
 Resultado: checkout criado em app.
 
 EVIDENCE: git rev-parse HEAD -> exit 0

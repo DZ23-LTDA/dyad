@@ -10,7 +10,7 @@ tags: [dz23/pins, F0.2, parallax]
 | Componente | Versão | Commit/SHA | Origem | Baseline | Estado |
 |---|---|---|---|---|---|
 | Dyad base | `1.26.0-beta.1` | `35500f6c53e1d658e318c4360706e69bd7566c50` | `DZ23-LTDA/dyad` + upstream | F0.1 origem verificada | CANDIDATO |
-| Parallax | `0.4.4` | `f82d8651a5a23f2a302c07a756310e5e8354fcd2` | checkout separado `parallax-inventory` | typecheck, lint, 154 testes, build, web, plugin, MCPB PASS | CANDIDATO ESCOLHIDO TECNICAMENTE |
+| Parallax | `0.4.4` | `f82d8651a5a23f2a302c07a756310e5e8354fcd2` | checkout separado `parallax-inventory` | PASS técnico: typecheck, lint, 154 testes, build, web, plugin, MCPB; risco bloqueante DP-11 | CANDIDATO PROVISÓRIO |
 | RTK | `0.49.0` declarada no ZIP | SHA/release oficial não verificados | `rtk-develop.zip` fora do Git | baseline não executado | PENDENTE_F0.5 |
 
 ## Candidatos Parallax comparados

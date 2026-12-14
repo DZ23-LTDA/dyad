@@ -7,11 +7,11 @@ Resultado: `core.hooksPath` aponta para o caminho absoluto `<checkout>/.githooks
 EVIDENCE: hook com remote `https://github.com/dyad-sh/dyad.git` -> exit 1
 Resultado: push para o upstream original bloqueado.
 
-EVIDENCE: hook com remote `https://github.com/DZ23-LTDA/dyad.git` e destino
+EVIDENCE: hook com remote `https://github.com/dz23-ltda/dyad.git` e destino
 `refs/heads/dz23/test` -> exit 0
 Resultado: URL HTTPS real do fork autorizado e branch `dz23/*` permitidos.
 
-EVIDENCE: hook com remote `git@github.com:DZ23-LTDA/dyad.git` e destino
+EVIDENCE: hook com remote `git@github.com:dz23-ltda/dyad.git` e destino
 `refs/heads/dz23/test` -> exit 0
 Resultado: URL SSH real do fork autorizado e branch `dz23/*` permitidos.
 

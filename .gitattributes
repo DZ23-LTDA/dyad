@@ -22,5 +22,5 @@ package-lock.json -linguist-generated
 src/ipc/utils/zip/__fixtures__/*.zip binary
 
 # DZ23 guardrail scripts must remain executable with LF on Windows Git.
-scripts/*.sh text eol=lf
+scripts/test-dz23-hooks.sh text eol=lf
 .githooks/* text eol=lf

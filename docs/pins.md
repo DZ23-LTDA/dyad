@@ -45,5 +45,5 @@ F0.3/F0.5. Nenhum código Parallax foi copiado para o produto nesta fatia.
 ## Evidências
 
 Veja `docs/goal/evidence/F0.2/baseline-parallax.md` para comandos, resultados,
-artefato MCPB e limitações. O checkout de origem permanece em
-`C:\Users\lmpra\Documents\Codex\dyad\parallax-inventory`.
+artefato MCPB e limitações. O checkout de origem permanece separado do
+produto (`<PARALLAX_INVENTORY>` nos artefatos compartilháveis).

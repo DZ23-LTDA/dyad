@@ -20,6 +20,8 @@ jurídico, aprovação de produção ou lançamento.
 | DP-07 | não suportar Windows 10 | DEFAULT_REGISTRADA | matriz de testes |
 | DP-08 | valor medido no F0.11 × 1,5 | PENDENTE_F0.11 | teto de custo |
 | DP-09 | Azure Trusted Signing se elegível | PENDENTE_F6 | assinatura e SmartScreen |
+| DP-10 | manter Parallax `v0.4.4` como pin técnico provisório enquanto `pt-br`/`oauth-v1` e licença/proveniência são fechados | DEFAULT_TECNICO_PENDENTE_F0.3_F0.5 | divergência do plano e escopo de integração |
+| DP-11 | não integrar Parallax ao produto enquanto houver vulnerabilidade crítica no baseline sem análise/mitigação | PENDENTE_F0.5 | `npm audit` reportou 1 crítica e 10 altas |
 | GIT-01 | Proteção server-side para `main`/`dz23/main`, tags e `--no-verify` | PENDENTE_DONO_CONFIG_GITHUB | o hook local não substitui ruleset/branch protection |
 
 EVIDENCE: alternativas extraídas das seções 5 e 23 do plano mestre e

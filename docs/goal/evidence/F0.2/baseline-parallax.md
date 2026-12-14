@@ -5,7 +5,7 @@ data: 2026-12-14
 agente: codex
 tags: [dz23/baseline, F0.2, parallax]
 
-Checkout: `C:\Users\lmpra\Documents\Codex\dyad\parallax-inventory`
+Checkout: `<PARALLAX_INVENTORY>` (caminho local omitido dos artefatos)
 SHA: `f82d8651a5a23f2a302c07a756310e5e8354fcd2`
 Versão: `0.4.4`
 

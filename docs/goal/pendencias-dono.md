@@ -32,6 +32,7 @@ como provedores de runtime do produto. Ela é uma exceção operacional limitada
 à revisão independente de diffs filtrados, sem segredos ou PII; o produto
 continua com esses provedores desligados por padrão até decisão específica.
 
-GIT-02: `dz23/main` já foi criada localmente a partir do SHA-base; a criação
-ou proteção equivalente no fork remoto depende do fluxo GitHub autorizado e
-não será feita por `--no-verify` nem por push direto protegido.
+GIT-02: resolvido tecnicamente em 14/12/2026: `dz23/main` foi criada no fork
+via API de criação de ref no SHA-base e o PR #1 foi aberto. Proteção
+server-side continua em GIT-01; não foi usado `--no-verify` nem push direto
+protegido.

@@ -45,6 +45,7 @@ separado; não mesclado no produto).
 EVIDENCE: autorização original fornecida fora do checkout -> registro sanitizado
 sem auto-hash; o arquivo do produto não é fonte independente de autoridade.
 
-STATUS F0.1: parte de origem VERIFICADA_LOCALMENTE; o portão técnico permanece
-aberto até a auditoria da correção do lote. Assinatura formal do dono fica
-registrada para o fechamento final.
+STATUS F0.1: origem VERIFICADA_LOCALMENTE; auditorias DeepSeek/Qwen 3.7 Max
+APROVADAS no candidato `25fc7b3c`; branch publicada e PR #1 aberto para
+`dz23/main`. Assinatura formal do dono permanece pendente para fechamento
+final; merge não foi executado.

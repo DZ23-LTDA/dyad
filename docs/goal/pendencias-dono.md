@@ -29,3 +29,7 @@ Nota de escopo DP-06: a autorização de auditoria não habilita DeepSeek/Qwen
 como provedores de runtime do produto. Ela é uma exceção operacional limitada
 à revisão independente de diffs filtrados, sem segredos ou PII; o produto
 continua com esses provedores desligados por padrão até decisão específica.
+
+GIT-02: `dz23/main` já foi criada localmente a partir do SHA-base; a criação
+ou proteção equivalente no fork remoto depende do fluxo GitHub autorizado e
+não será feita por `--no-verify` nem por push direto protegido.

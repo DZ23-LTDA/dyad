@@ -45,6 +45,6 @@ separado; não mesclado no produto).
 EVIDENCE: autorização original fornecida fora do checkout -> registro sanitizado
 sem auto-hash; o arquivo do produto não é fonte independente de autoridade.
 
-STATUS F0.1: parte de origem APROVADA localmente; o portão técnico permanece
+STATUS F0.1: parte de origem VERIFICADA_LOCALMENTE; o portão técnico permanece
 aberto até a auditoria da correção do lote. Assinatura formal do dono fica
 registrada para o fechamento final.

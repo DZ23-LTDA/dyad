@@ -13,6 +13,8 @@ filtrados para remover segredos e dados pessoais.
 ## Auditores autorizados
 
 - DeepSeek via API DeepSeek.
+- Modelo esperado para o runner DeepSeek: `deepseek-flash`, identificado no
+  metadado técnico da rodada.
 - Gemini via API Gemini.
 - Qwen 3.7 Max via API Qwen (`qwen3.7-max`) somente quando o modelo real
   estiver identificado no metadado técnico do parecer.

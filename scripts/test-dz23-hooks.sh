@@ -4,7 +4,7 @@ set -eu
 repo=$(git rev-parse --show-toplevel)
 hook="$repo/.githooks/pre-push"
 head=$(git rev-parse HEAD)
-base=$(git rev-parse dz23/main)
+base=$(git rev-parse HEAD^)
 zero=0000000000000000000000000000000000000000
 line="refs/heads/dz23/test $head refs/heads/dz23/test $zero"
 
@@ -37,6 +37,8 @@ expect outside_namespace 1 origin https://github.com/DZ23-LTDA/dyad.git "refs/he
 expect direct_main 1 origin https://github.com/DZ23-LTDA/dyad.git "refs/heads/dz23/main $head refs/heads/dz23/main $zero"
 expect tag 1 origin https://github.com/DZ23-LTDA/dyad.git "refs/heads/dz23/test $head refs/tags/v0.0.0 $zero"
 expect non_fast_forward 1 origin https://github.com/DZ23-LTDA/dyad.git "refs/heads/dz23/test $base refs/heads/dz23/test $head"
+expect fast_forward 0 origin https://github.com/DZ23-LTDA/dyad.git "refs/heads/dz23/test $head refs/heads/dz23/test $base"
+expect wrong_remote_name 1 upstream https://github.com/DZ23-LTDA/dyad.git "$line"
 expect delete 1 origin https://github.com/DZ23-LTDA/dyad.git "refs/heads/dz23/test $zero refs/heads/dz23/test $head"
 
 echo 'hook tests passed'

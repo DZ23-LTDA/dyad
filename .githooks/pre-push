@@ -1,0 +1,93 @@
+#!/bin/sh
+
+remote_name="$1"
+remote_url="$2"
+canonical_url=$(printf '%s' "$remote_url" | tr '[:upper:]' '[:lower:]')
+case "$canonical_url" in
+  https://*|ssh://*)
+    remote_rest="${canonical_url#*://}"
+    remote_authority="${remote_rest%%/*}"
+    remote_path="${remote_rest#*/}"
+    case "$remote_authority" in
+      *@*) remote_authority="${remote_authority##*@}" ;;
+    esac
+    case "$remote_authority" in
+      github.com|github.com:22|github.com:443) ;;
+      *) echo "Bloqueado: host/porta do remote não é github.com autorizado." >&2; exit 1 ;;
+    esac
+    case "$remote_path" in
+      @*|*@*) echo "Bloqueado: caminho de remote inválido." >&2; exit 1 ;;
+    esac
+    canonical_url="github.com/$remote_path"
+    ;;
+  git@github.com:*|github.com:*)
+    remote_rest="${canonical_url#*@}"
+    remote_path="${remote_rest#github.com:}"
+    case "$remote_path" in
+      @*|*@*) echo "Bloqueado: caminho de remote inválido." >&2; exit 1 ;;
+    esac
+    canonical_url="github.com/$remote_path"
+    ;;
+  *)
+    echo "Bloqueado: esquema/formato do remote não é HTTPS ou SSH autorizado." >&2
+    exit 1
+    ;;
+esac
+canonical_url="${canonical_url%/}"
+canonical_url="${canonical_url%.git}"
+
+if [ "$remote_name" != "origin" ]
+then
+  echo "Bloqueado: somente o remote origin pode receber push deste checkout." >&2
+  exit 1
+fi
+
+case "$canonical_url" in
+  github.com/dz23-ltda/dyad)
+    ;;
+  *)
+    echo "Bloqueado: URL de push não é o fork DZ23 autorizado." >&2
+    exit 1
+    ;;
+esac
+
+zero_sha=0000000000000000000000000000000000000000
+while IFS=' ' read -r local_ref local_sha remote_ref remote_sha || [ -n "$local_ref" ]
+do
+  local_ref=$(printf '%s' "$local_ref" | tr -d '\r')
+  local_sha=$(printf '%s' "$local_sha" | tr -d '\r')
+  remote_ref=$(printf '%s' "$remote_ref" | tr -d '\r')
+  remote_sha=$(printf '%s' "$remote_sha" | tr -d '\r')
+  case "$remote_ref" in
+    refs/tags/*)
+      echo "Bloqueado: publicação de tags é proibida neste projeto." >&2
+      exit 1
+      ;;
+  esac
+  case "$remote_ref" in
+    refs/heads/dz23/main)
+      echo "Bloqueado: integração somente por PR; push direto em dz23/main é proibido." >&2
+      exit 1
+      ;;
+    refs/heads/dz23/*)
+      ;;
+    *)
+      echo "Bloqueado: somente refs/heads/dz23/* são permitidas neste fork." >&2
+      exit 1
+      ;;
+  esac
+
+  if [ "$local_sha" = "$zero_sha" ]
+  then
+    echo "Bloqueado: deleção de refs por push não é permitida neste projeto." >&2
+    exit 1
+  fi
+
+  if [ "$remote_sha" != "$zero_sha" ] && ! git merge-base --is-ancestor "$remote_sha" "$local_sha"
+  then
+    echo "Bloqueado: atualização não fast-forward; --force é proibido." >&2
+    exit 1
+  fi
+done
+
+exit 0

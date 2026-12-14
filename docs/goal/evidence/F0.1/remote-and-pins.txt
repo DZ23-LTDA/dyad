@@ -1,0 +1,50 @@
+F0.1 — Repositório e origem única
+Data: 2026-12-14
+
+EVIDENCE: git clone https://github.com/DZ23-LTDA/dyad.git app -> exit 0
+Resultado: checkout criado em app.
+
+EVIDENCE: git rev-parse HEAD -> exit 0
+Resultado: 35500f6c 53e1d658 e318c436 0706e69b d7566c50
+
+EVIDENCE: git remote -v -> exit 0
+Resultado (identidades canônicas, sem credenciais):
+origin github.com/DZ23-LTDA/dyad (fetch/push)
+upstream github.com/dyad-sh/dyad (fetch)
+upstream no_push (push disabled locally)
+
+EVIDENCE: git fetch upstream main -> exit 0
+Resultado: upstream/main atualizado localmente.
+
+EVIDENCE: git rev-parse refs/remotes/origin/main -> exit 0
+Resultado: 35500f6c 53e1d658 e318c436 0706e69b d7566c50
+
+EVIDENCE: git rev-parse refs/remotes/upstream/main -> exit 0
+Resultado: 35500f6c 53e1d658 e318c436 0706e69b d7566c50
+
+EVIDENCE: git rev-parse dz23/main -> exit 0
+Resultado: 35500f6c53e1d658e318c4360706e69bd7566c50
+
+EVIDENCE: comparação dos três refs -> exit 0
+Resultado: origin/main == upstream/main == dz23/main ==
+35500f6c 53e1d658 e318c436 0706e69b d7566c50
+
+EVIDENCE: git remote get-url --push upstream -> exit 0
+Resultado: no_push (push para o repositório original desabilitado localmente)
+
+EVIDENCE: git branch --show-current -> exit 0
+Resultado: dz23/f0-01-repository-origin
+
+EVIDENCE: git status --short --branch -> exit 0
+Resultado: branch sem alterações não commitadas no commit verificado.
+
+EVIDENCE: git -C ../parallax-inventory rev-parse HEAD -> exit 0
+Resultado: f82d8651a5a23f2a302c07a756310e5e8354fcd2 (Parallax 0.4.4, inventário
+separado; não mesclado no produto).
+
+EVIDENCE: autorização original fornecida fora do checkout -> registro sanitizado
+sem auto-hash; o arquivo do produto não é fonte independente de autoridade.
+
+STATUS F0.1: parte de origem VERIFICADA_LOCALMENTE; o portão técnico permanece
+aberto até a auditoria da correção do lote. Assinatura formal do dono fica
+registrada para o fechamento final.

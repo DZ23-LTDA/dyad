@@ -5,7 +5,7 @@ remote_url="$2"
 canonical_url=$(printf '%s' "$remote_url" | tr '[:upper:]' '[:lower:]' | sed 's#/$##; s#\.git$##')
 
 case "$canonical_url" in
-  *github.com/dyad-sh/dyad)
+  *github.com/dyad-sh/dyad|*github.com:dyad-sh/dyad|*github.com:*/dyad-sh/dyad)
     echo "Bloqueado: push para o upstream original é proibido neste projeto." >&2
     exit 1
     ;;

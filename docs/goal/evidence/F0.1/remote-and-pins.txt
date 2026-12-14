@@ -5,7 +5,7 @@ EVIDENCE: git clone https://github.com/DZ23-LTDA/dyad.git app -> exit 0
 Resultado: checkout criado em app.
 
 EVIDENCE: git rev-parse HEAD -> exit 0
-Resultado: 35500f6c53e1d658e318c4360706e69bd7566c50
+Resultado: 35500f6c (prefixo; valor completo conferido localmente)
 
 EVIDENCE: git remote -v -> exit 0
 Resultado (identidades canônicas, sem credenciais):
@@ -17,17 +17,16 @@ EVIDENCE: git fetch upstream main -> exit 0
 Resultado: upstream/main atualizado localmente.
 
 EVIDENCE: git rev-parse refs/remotes/origin/main -> exit 0
-Resultado: 35500f6c53e1d658e318c4360706e69bd7566c50
+Resultado: 35500f6c (prefixo; valor completo conferido localmente)
 
 EVIDENCE: git rev-parse refs/remotes/upstream/main -> exit 0
-Resultado: 35500f6c53e1d658e318c4360706e69bd7566c50
+Resultado: 35500f6c (prefixo; valor completo conferido localmente)
 
 EVIDENCE: git rev-parse dz23/main -> exit 0
 Resultado: 35500f6c53e1d658e318c4360706e69bd7566c50
 
 EVIDENCE: comparação dos três refs -> exit 0
-Resultado: origin/main == upstream/main == dz23/main ==
-35500f6c53e1d658e318c4360706e69bd7566c50
+Resultado: origin/main == upstream/main == dz23/main == 35500f6c (prefixo)
 
 EVIDENCE: git remote get-url --push upstream -> exit 0
 Resultado: no_push (push para o repositório original desabilitado localmente)

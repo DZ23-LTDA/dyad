@@ -9,6 +9,12 @@ Resultado: push para o upstream original bloqueado.
 EVIDENCE: hook com remote `https://github.com/Dyad-Sh/dyad/` -> exit 1
 Resultado: URL normalizada e push para o upstream original bloqueado.
 
+EVIDENCE: hook com remote `git@github.com:dyad-sh/dyad.git` -> exit 1
+Resultado: URL SSH do upstream original bloqueada.
+
+EVIDENCE: hook com remote `https://github.com:443/dyad-sh/dyad.git` -> exit 1
+Resultado: URL com porta do upstream original bloqueada.
+
 EVIDENCE: hook com remote `origin` e destino `refs/heads/dz23/main` -> exit 1
 Resultado: integração direta em `dz23/main` bloqueada.
 

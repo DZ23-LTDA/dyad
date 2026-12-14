@@ -27,9 +27,9 @@ filtrados para remover segredos e dados pessoais.
 
 ## Evidência da autorização
 
-EVIDENCE: prefixos dos hashes SHA-256 da autorização original (`C5A9C7F2`) e
-da cópia operacional (`D777ED87`) registrados no checkpoint da fatia; o hash
-deste registro não é declarado dentro do próprio arquivo. A cópia operacional
+EVIDENCE: a autorização foi fornecida pelo dono fora do checkout e este
+registro delimita somente o escopo de auditoria. Não há auto-hash nem alegação
+de que este arquivo prove a autoria da autorização. A cópia operacional
 detalhada está em
 `docs/goal/autorizacao-permanente.md`.
 

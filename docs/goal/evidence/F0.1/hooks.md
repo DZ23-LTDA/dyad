@@ -15,6 +15,12 @@ Resultado: URL SSH do upstream original bloqueada.
 EVIDENCE: hook com remote `https://github.com:443/dyad-sh/dyad.git` -> exit 1
 Resultado: URL com porta do upstream original bloqueada.
 
+EVIDENCE: hook com destino `refs/tags/v0.0.0` -> exit 1
+Resultado: publicação de tags bloqueada.
+
+EVIDENCE: hook com `local_sha` zero -> exit 1
+Resultado: deleção de refs por push bloqueada.
+
 EVIDENCE: hook com remote `origin` e destino `refs/heads/dz23/main` -> exit 1
 Resultado: integração direta em `dz23/main` bloqueada.
 

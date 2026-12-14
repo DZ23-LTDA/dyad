@@ -13,14 +13,28 @@ esac
 
 while read local_ref local_sha remote_ref remote_sha
 do
+  local_ref=$(printf '%s' "$local_ref" | tr -d '\r')
+  local_sha=$(printf '%s' "$local_sha" | tr -d '\r')
   remote_ref=$(printf '%s' "$remote_ref" | tr -d '\r')
   remote_sha=$(printf '%s' "$remote_sha" | tr -d '\r')
+  case "$remote_ref" in
+    refs/tags/*)
+      echo "Bloqueado: publicação de tags é proibida neste projeto." >&2
+      exit 1
+      ;;
+  esac
   case "$remote_ref" in
     refs/heads/main|refs/heads/dz23/main)
       echo "Bloqueado: integração somente por PR; push direto em main/dz23/main é proibido." >&2
       exit 1
       ;;
   esac
+
+  if [ "$local_sha" = "0000000000000000000000000000000000000000" ]
+  then
+    echo "Bloqueado: deleção de refs por push não é permitida neste projeto." >&2
+    exit 1
+  fi
 
   zero_sha=0000000000000000000000000000000000000000
   if [ "$remote_sha" != "$zero_sha" ] && ! git merge-base --is-ancestor "$remote_sha" "$local_sha"

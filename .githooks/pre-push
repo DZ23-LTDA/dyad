@@ -1,0 +1,23 @@
+#!/bin/sh
+
+remote_name="$1"
+remote_url="$2"
+
+case "$remote_url" in
+  *dyad-sh/dyad.git*|*dyad-sh/dyad)
+    echo "Bloqueado: push para o upstream original é proibido neste projeto." >&2
+    exit 1
+    ;;
+esac
+
+while read local_ref local_sha remote_ref remote_sha
+do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/dz23/main)
+      echo "Bloqueado: integração somente por PR; push direto em main/dz23/main é proibido." >&2
+      exit 1
+      ;;
+  esac
+done
+
+exit 0

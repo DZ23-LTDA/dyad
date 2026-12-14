@@ -1,6 +1,6 @@
 # ADR-DZ23-001 — Estrutura do fork DZ23
 
-Status: ACEITO PARA F0.1 · Data: 2026-12-14
+Status: PROPOSTA TÉCNICA F0.1 · Data: 2026-12-14
 
 ## Contexto
 
@@ -22,7 +22,8 @@ inventário e integração previstas no Goal.
 - Código DZ23 novo será colocado em `src/dz23/*`; alterações em arquivos
   existentes do Dyad serão registradas em `docs/fork-patches.md`.
 - ZIPs, `node_modules`, binários, instaladores e artefatos gerados não fazem
-  parte do repositório do produto.
+  parte do repositório do produto; fixtures ZIP já versionadas pelo upstream
+  são mantidas até uma decisão específica de remoção.
 
 ## Evidência
 
@@ -39,3 +40,5 @@ EVIDENCE: `git remote -v`, `git rev-parse HEAD`, refs de `origin/main` e
   autoriza o envio do diff sanitizado. Elegibilidade, custo e execução seguem
   as condições do plano e ficam registrados em `pendencias-dono.md` quando
   dependerem de decisão humana.
+- O aceite desta proposta técnica é do processo de auditoria; não representa
+  assinatura formal do dono nem aprovação de release.

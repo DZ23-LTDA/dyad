@@ -45,7 +45,7 @@ if (-not $pushUrlValue) {
   $pushUrlSetExit = 0
 }
 if ($pushUrlSetExit -ne 0 -or $pushUrlReadExit -ne 0 -or $pushUrlValue -ne 'no_push') {
-  throw "remote.upstream.pushurl não foi protegido: $pushUrl"
+  throw "remote.upstream.pushurl não foi protegido: $pushUrlValue"
 }
 
 Write-Output "core.hooksPath=$configured remote.upstream.pushurl=$pushUrlValue"

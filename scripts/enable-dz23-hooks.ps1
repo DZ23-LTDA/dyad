@@ -7,22 +7,23 @@ if ($LASTEXITCODE -ne 0 -or -not $repo) {
 $repo = $repo.Trim()
 
 $hook = Join-Path $repo '.githooks/pre-push'
+$hooksPath = Join-Path $repo '.githooks'
 if (-not (Test-Path -LiteralPath $hook -PathType Leaf)) {
   throw "Hook não encontrado: $hook"
 }
 
 $existing = git -C $repo config --local --get core.hooksPath
 $existingExit = $LASTEXITCODE
-if ($existingExit -eq 0 -and $existing -and $existing.Trim() -ne '.githooks') {
+if ($existingExit -eq 0 -and $existing -and $existing.Trim() -ne '.githooks' -and $existing.Trim() -ne $hooksPath) {
   throw "core.hooksPath local existente não será sobrescrito: $($existing.Trim())"
 }
 
-git -C $repo config --local core.hooksPath .githooks
+git -C $repo config --local core.hooksPath $hooksPath
 $configExit = $LASTEXITCODE
 $configuredRaw = git -C $repo config --local --get core.hooksPath
 $configuredReadExit = $LASTEXITCODE
-$configured = if ($configuredRaw) { $configuredRaw.Trim().TrimEnd([char[]]('/\\')) } else { '' }
-if ($configExit -ne 0 -or $configuredReadExit -ne 0 -or $configured -ne '.githooks') {
+$configured = if ($configuredRaw) { $configuredRaw.Trim() } else { '' }
+if ($configExit -ne 0 -or $configuredReadExit -ne 0 -or $configured -ne $hooksPath) {
   throw "core.hooksPath não foi configurado corretamente: $configured"
 }
 

@@ -16,7 +16,7 @@ jurídico, aprovação de produção ou lançamento.
 | DP-03 | nome provisório interno | DEFAULT_REGISTRADA | marca e instalador |
 | DP-04 | excluir `src/pro` do pacote e reescrever somente o necessário | PENDENTE_F0.5 | licença e cronograma |
 | DP-05 | API Claude com teto ou binário oficial aberto pelo usuário, conforme elegibilidade | PENDENTE_F0.7 | custo e termos |
-| DP-06 | DeepSeek/Qwen desligados por padrão; consentimento por projeto | PENDENTE_DONO_COM_DEFAULT_SEGURO | diversidade de revisores e LGPD |
+| DP-06 | DeepSeek/Qwen desligados por padrão no produto; auditoria externa usa somente diff filtrado sob autorização específica | PENDENTE_DONO_COM_DEFAULT_SEGURO | diversidade de revisores e LGPD |
 | DP-07 | não suportar Windows 10 | DEFAULT_REGISTRADA | matriz de testes |
 | DP-08 | valor medido no F0.11 × 1,5 | PENDENTE_F0.11 | teto de custo |
 | DP-09 | Azure Trusted Signing se elegível | PENDENTE_F6 | assinatura e SmartScreen |
@@ -24,3 +24,8 @@ jurídico, aprovação de produção ou lançamento.
 
 EVIDENCE: alternativas extraídas das seções 5 e 23 do plano mestre e
 registradas como hipóteses, sem execução de decisão jurídica ou compra.
+
+Nota de escopo DP-06: a autorização de auditoria não habilita DeepSeek/Qwen
+como provedores de runtime do produto. Ela é uma exceção operacional limitada
+à revisão independente de diffs filtrados, sem segredos ou PII; o produto
+continua com esses provedores desligados por padrão até decisão específica.

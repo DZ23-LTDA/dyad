@@ -23,6 +23,9 @@ case "$canonical_url" in
   git@github.com:*|github.com:*)
     remote_rest="${canonical_url#*@}"
     remote_path="${remote_rest#github.com:}"
+    case "$remote_path" in
+      @*|*@*) echo "Bloqueado: caminho de remote inválido." >&2; exit 1 ;;
+    esac
     canonical_url="github.com/$remote_path"
     ;;
   *)

@@ -49,3 +49,7 @@ script de ativação local. A configuração não altera o PATH nem o Git global
 ela também configura `remote.upstream.pushurl=no_push`. O hook é um
 guardrail local: `--no-verify` e configurações do servidor não são controlados
 por ele e ficam registrados como pendência de proteção do repositório.
+
+Teste reproduzível: `sh scripts/test-dz23-hooks.sh` cobre HTTPS/SSH do fork,
+upstream, bypass por `@` no caminho, esquema HTTP, namespace externo e
+deleção.

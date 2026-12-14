@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+
+repo=$(git rev-parse --show-toplevel)
+hook="$repo/.githooks/pre-push"
+head=$(git rev-parse HEAD)
+zero=0000000000000000000000000000000000000000
+line="refs/heads/dz23/test $head refs/heads/dz23/test $zero"
+
+expect() {
+  name=$1
+  expected=$2
+  remote_name=$3
+  remote_url=$4
+  payload=$5
+  set +e
+  printf '%s\n' "$payload" | "$hook" "$remote_name" "$remote_url" >/dev/null 2>&1
+  actual=$?
+  set -e
+  if [ "$actual" -ne "$expected" ]; then
+    echo "FAIL $name: expected $expected, got $actual" >&2
+    exit 1
+  fi
+  echo "PASS $name: exit $actual"
+}
+
+expect fork_https 0 origin https://github.com/DZ23-LTDA/dyad.git "$line"
+expect fork_ssh 0 origin git@github.com:DZ23-LTDA/dyad.git "$line"
+expect fork_ssh_url 0 origin ssh://git@github.com:22/DZ23-LTDA/dyad.git "$line"
+expect upstream 1 origin https://github.com/dyad-sh/dyad.git "$line"
+expect malicious_at_path 1 origin https://evil.com/@github.com/dz23-ltda/dyad.git "$line"
+expect wrong_scheme 1 origin http://github.com/DZ23-LTDA/dyad.git "$line"
+expect outside_namespace 1 origin https://github.com/DZ23-LTDA/dyad.git "refs/heads/master $head refs/heads/master $zero"
+expect delete 1 origin https://github.com/DZ23-LTDA/dyad.git "refs/heads/dz23/test $zero refs/heads/dz23/test $head"
+
+echo 'hook tests passed'

@@ -13,7 +13,7 @@
 3. **VMs:** criar, configurar, fazer checkpoint e apagar somente VMs identificadas por inventário persistente deste projeto, com prefixo reservado e hash da ISO registrado. A ISO é referenciada como `<ISO_WINDOWS_11_F0>` nos artefatos enviados.
 4. **Decisões pendentes (DP-01 a DP-09):** registrar cada alternativa padrão em `docs/goal/pendencias-dono.md` como hipótese operacional, sem marcar decisão humana como aprovada. DP-04, DP-05, DP-06, DP-08 e DP-09 permanecem pendentes quando envolverem licença, elegibilidade, gasto, assinatura ou compra. Isso não simula parecer jurídico nem aprovação de produção.
 5. **Rotas de provedor por chave de API:** esta é uma **pré-autorização expressa do dono** para uso de uma rota por chave de API oficial somente depois de o parecer F0.7 ser favorável sem condições, ser auditado pelos dois revisores independentes e a reserva de custo estar dentro do teto. O Codex não pode fabricar parecer, alterar o parecer ou chamar rotas com condições, dúvida jurídica, assinatura ou OAuth.
-6. **Portões de fase:** avançar sobre **portão técnico** quando os critérios técnicos e as duas auditorias estiverem aprovados, registrando as assinaturas formais e pendências humanas para o fechamento final. Isso não declara o MVP lançado nem substitui a homologação independente.
+6. **Portões de fase:** avançar sobre **portão técnico** quando os critérios técnicos e as duas auditorias estiverem aprovados, registrando apenas o resultado verificável e mantendo qualquer assinatura formal como pendência do dono. O agente não cria nem simula assinatura. Isso não declara o MVP lançado nem substitui a homologação independente.
 7. **Dependências e ferramentas:** instalar dependências do projeto dentro da pasta do projeto, com lockfile; ferramentas de desenvolvimento só no escopo do usuário, sem alterar o PATH global nem configurações do sistema.
 
 ## Gasto com provedores (chamadas reais no produto, fora as auditorias)
@@ -27,7 +27,7 @@ Teto total autorizado para chamadas reais de teste (F0.11, piloto F1.11, testes 
 
 ## O que esta autorização NÃO cobre (o Codex não faz, mas também não fica parado: registra como pendência e segue)
 
-- Publicar release, tag pública ou instalador; deploy; mudar configuração do repositório no GitHub (proteções, segredos, Actions com segredos); abrir PR nos repositórios originais do Dyad ou do Parallax.
+- Publicar release, tag pública ou instalador; deploy; mudar configuração do repositório no GitHub (proteções, segredos, Actions com segredos); abrir PR nos repositórios originais do Dyad ou do Parallax. O hook local é apenas um guardrail; a proteção efetiva contra `--no-verify` depende de ruleset server-side, registrada em GIT-01.
 - Criar contas, comprar qualquer coisa (inclusive o certificado de assinatura da DP-09), usar credenciais de produção, gastar acima do teto acima.
 - Produzir ou simular parecer jurídico, aprovação, evidência ou assinatura do dono; marcar como APROVADO algo não executado.
 - Enviar ao exterior qualquer conteúdo com segredo ou dado pessoal.

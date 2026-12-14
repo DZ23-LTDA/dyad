@@ -2,7 +2,16 @@
 
 remote_name="$1"
 remote_url="$2"
-canonical_url=$(printf '%s' "$remote_url" | tr '[:upper:]' '[:lower:]' | sed 's#/$##; s#\.git$##')
+canonical_url=$(printf '%s' "$remote_url" | tr '[:upper:]' '[:lower:]')
+case "$canonical_url" in
+  *://*) canonical_url="${canonical_url#*://}" ;;
+esac
+canonical_url="${canonical_url#*@}"
+case "$canonical_url" in
+  github.com:*) canonical_url="github.com/${canonical_url#github.com:}" ;;
+esac
+canonical_url="${canonical_url%/}"
+canonical_url="${canonical_url%.git}"
 
 if [ "$remote_name" != "origin" ]
 then
@@ -33,8 +42,14 @@ do
       ;;
   esac
   case "$remote_ref" in
-    refs/heads/main|refs/heads/dz23/main)
-      echo "Bloqueado: integração somente por PR; push direto em main/dz23/main é proibido." >&2
+    refs/heads/dz23/main)
+      echo "Bloqueado: integração somente por PR; push direto em dz23/main é proibido." >&2
+      exit 1
+      ;;
+    refs/heads/dz23/*)
+      ;;
+    *)
+      echo "Bloqueado: somente refs/heads/dz23/* são permitidas neste fork." >&2
       exit 1
       ;;
   esac

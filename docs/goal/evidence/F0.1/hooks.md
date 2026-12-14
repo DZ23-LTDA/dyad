@@ -6,6 +6,14 @@ Resultado esperado: `core.hooksPath=.githooks`.
 EVIDENCE: hook com remote `https://github.com/dyad-sh/dyad.git` -> exit 1
 Resultado: push para o upstream original bloqueado.
 
+EVIDENCE: hook com remote `https://github.com/DZ23-LTDA/dyad.git` e destino
+`refs/heads/dz23/test` -> exit 0
+Resultado: URL HTTPS real do fork autorizado e branch `dz23/*` permitidos.
+
+EVIDENCE: hook com remote `git@github.com:DZ23-LTDA/dyad.git` e destino
+`refs/heads/dz23/test` -> exit 0
+Resultado: URL SSH real do fork autorizado e branch `dz23/*` permitidos.
+
 EVIDENCE: hook com remote `https://github.com/Dyad-Sh/dyad/` -> exit 1
 Resultado: URL normalizada e push para o upstream original bloqueado.
 
@@ -23,6 +31,10 @@ Resultado: deleção de refs por push bloqueada.
 
 EVIDENCE: hook com remote `origin` e destino `refs/heads/dz23/main` -> exit 1
 Resultado: integração direta em `dz23/main` bloqueada.
+
+EVIDENCE: hook com remote `origin`, destino `refs/heads/master` e
+`remote_sha` zero -> exit 1
+Resultado: refs fora de `dz23/*` bloqueadas.
 
 EVIDENCE: hook com remote `origin`, destino `refs/heads/dz23/test` e
 `remote_sha` não ancestral -> exit 1

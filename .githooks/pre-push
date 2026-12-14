@@ -4,14 +4,23 @@ remote_name="$1"
 remote_url="$2"
 canonical_url=$(printf '%s' "$remote_url" | tr '[:upper:]' '[:lower:]' | sed 's#/$##; s#\.git$##')
 
+if [ "$remote_name" != "origin" ]
+then
+  echo "Bloqueado: somente o remote origin pode receber push deste checkout." >&2
+  exit 1
+fi
+
 case "$canonical_url" in
-  *github.com/dyad-sh/dyad|*github.com:dyad-sh/dyad|*github.com:*/dyad-sh/dyad)
-    echo "Bloqueado: push para o upstream original é proibido neste projeto." >&2
+  github.com/dz23-ltda/dyad)
+    ;;
+  *)
+    echo "Bloqueado: URL de push não é o fork DZ23 autorizado." >&2
     exit 1
     ;;
 esac
 
-while read local_ref local_sha remote_ref remote_sha
+zero_sha=0000000000000000000000000000000000000000
+while IFS=' ' read -r local_ref local_sha remote_ref remote_sha || [ -n "$local_ref" ]
 do
   local_ref=$(printf '%s' "$local_ref" | tr -d '\r')
   local_sha=$(printf '%s' "$local_sha" | tr -d '\r')
@@ -36,7 +45,6 @@ do
     exit 1
   fi
 
-  zero_sha=0000000000000000000000000000000000000000
   if [ "$remote_sha" != "$zero_sha" ] && ! git merge-base --is-ancestor "$remote_sha" "$local_sha"
   then
     echo "Bloqueado: atualização não fast-forward; --force é proibido." >&2

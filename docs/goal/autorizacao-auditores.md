@@ -14,8 +14,8 @@ filtrados para remover segredos e dados pessoais.
 
 - DeepSeek via API DeepSeek.
 - Gemini via API Gemini.
-- Qwen via API Qwen somente quando o modelo real estiver identificado no
-  metadado técnico do parecer.
+- Qwen 3.7 Max via API Qwen (`qwen3.7-max`) somente quando o modelo real
+  estiver identificado no metadado técnico do parecer.
 
 ## Escopo do envio
 

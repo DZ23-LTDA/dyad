@@ -42,9 +42,8 @@ EVIDENCE: git -C ../parallax-inventory rev-parse HEAD -> exit 0
 Resultado: f82d8651a5a23f2a302c07a756310e5e8354fcd2 (Parallax 0.4.4, inventário
 separado; não mesclado no produto).
 
-EVIDENCE: Get-FileHash da autorização original e cópias -> exit 0
-Resultado: hashes registrados no checkpoint F0.1; conteúdo não enviado aos
-auditores como parte do diff sem filtragem.
+EVIDENCE: autorização original fornecida fora do checkout -> registro sanitizado
+sem auto-hash; o arquivo do produto não é fonte independente de autoridade.
 
 STATUS F0.1: parte de origem APROVADA localmente; o portão técnico permanece
 aberto até a auditoria da correção do lote. Assinatura formal do dono fica

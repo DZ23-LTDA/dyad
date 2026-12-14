@@ -33,4 +33,7 @@ EVIDENCE: hook com remote `origin`, destino `refs/heads/dz23/test` e
 Resultado: branch própria nova permitida.
 
 O hook é versionado em `.githooks/pre-push`; cada checkout deve executar o
-script de ativação local. A configuração não altera o PATH nem o Git global.
+script de ativação local. A configuração não altera o PATH nem o Git global;
+ela também configura `remote.upstream.pushurl=no_push`. O hook é um
+guardrail local: `--no-verify` e configurações do servidor não são controlados
+por ele e ficam registrados como pendência de proteção do repositório.

@@ -20,6 +20,7 @@ jurídico, aprovação de produção ou lançamento.
 | DP-07 | não suportar Windows 10 | DEFAULT_REGISTRADA | matriz de testes |
 | DP-08 | valor medido no F0.11 × 1,5 | PENDENTE_F0.11 | teto de custo |
 | DP-09 | Azure Trusted Signing se elegível | PENDENTE_F6 | assinatura e SmartScreen |
+| GIT-01 | Proteção server-side para `main`/`dz23/main`, tags e `--no-verify` | PENDENTE_DONO_CONFIG_GITHUB | o hook local não substitui ruleset/branch protection |
 
 EVIDENCE: alternativas extraídas das seções 5 e 23 do plano mestre e
 registradas como hipóteses, sem execução de decisão jurídica ou compra.

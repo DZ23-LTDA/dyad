@@ -4,6 +4,10 @@ O patch de guardrails locais (`.githooks/pre-push` e
 `scripts/enable-dz23-hooks.ps1`) foi aplicado no escopo DZ23; ele não altera o
 runtime do Dyad e deve ser preservado durante ressincronizações.
 
+| Arquivos | Commit | Verificação | Revisão |
+|---|---|---|---|
+| `.githooks/pre-push`, `scripts/enable-dz23-hooks.ps1`, `scripts/test-dz23-hooks.sh` | `27cd10b5` | `sh scripts/test-dz23-hooks.sh` | aguardando rodada final independente |
+
 Quando um arquivo fora de `src/dz23/*` for alterado, registrar aqui:
 
 | Arquivo | Motivo | Commit | Testes | Revisão |

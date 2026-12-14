@@ -26,7 +26,7 @@ if ($configExit -ne 0 -or $configuredReadExit -ne 0 -or $configured -ne '.githoo
   throw "core.hooksPath não foi configurado corretamente: $configured"
 }
 
-git -C $repo remote get-url upstream *> $null
+git -C $repo remote get-url upstream 2>$null | Out-Null
 if ($LASTEXITCODE -ne 0) {
   throw 'Remote upstream não está configurado; recusa criar configuração fantasma.'
 }

@@ -13,13 +13,13 @@ artefato consultado sem copiar a resposta inteira para o repositório.
 
 | Auditor | Desenvolvedor/provedor | Modelo solicitado | Projeto da rodada | Resultado | Parecer no vault | SHA256 do parecer |
 |---|---|---|---|---|---|
-| DeepSeek | DeepSeek API | `deepseek-flash` | rodada final pendente | AGUARDANDO_AUDITORIA | a preencher após a rodada | a preencher após a rodada |
-| Qwen | Qwen/DashScope API | `qwen3.7-max` | rodada final pendente | AGUARDANDO_AUDITORIA | a preencher após a rodada | a preencher após a rodada |
+| DeepSeek | DeepSeek API | fornecido pelo parecer | rodada final pendente | AGUARDANDO_AUDITORIA | a preencher após a rodada | a preencher após a rodada |
+| Qwen | Qwen/DashScope API | fornecido pelo parecer | rodada final pendente | AGUARDANDO_AUDITORIA | a preencher após a rodada | a preencher após a rodada |
 
 EVIDENCE: a configuração de seleção de provedor usa DeepSeek API quando
 `DZ23_REVIEWER` não está definido e Qwen/DashScope API quando
-`DZ23_REVIEWER=qwen`; o resultado final permanece pendente até a execução
-sobre o commit candidato. O SHA do candidato é mantido fora deste registro
+`DZ23_REVIEWER=qwen`; o modelo efetivo deve ser copiado do metadado da
+resposta externa após a execução. O SHA do candidato é mantido fora deste registro
 para evitar circularidade criptográfica; a rodada deve registrar o SHA do
 diff no parecer externo.
 

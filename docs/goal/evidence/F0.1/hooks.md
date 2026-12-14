@@ -1,7 +1,8 @@
 # Evidência dos hooks de proteção F0.1
 
 EVIDENCE: `pwsh -File scripts/enable-dz23-hooks.ps1` -> exit 0
-Resultado esperado: `core.hooksPath=.githooks`.
+Resultado: `core.hooksPath` aponta para o caminho absoluto `<checkout>/.githooks`;
+é necessário reexecutar a ativação se o checkout for movido.
 
 EVIDENCE: hook com remote `https://github.com/dyad-sh/dyad.git` -> exit 1
 Resultado: push para o upstream original bloqueado.

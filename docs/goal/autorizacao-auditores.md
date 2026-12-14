@@ -27,8 +27,9 @@ filtrados para remover segredos e dados pessoais.
 
 ## Evidência da autorização
 
-EVIDENCE: hash SHA-256 da autorização original e das cópias sanitizadas
-registrado no checkpoint da fatia; a cópia operacional detalhada está em
+EVIDENCE: prefixos dos hashes SHA-256 da autorização original (`C5A9C7F2`),
+da cópia operacional (`D777ED87`) e deste registro (`CFC43E03`) registrados no
+checkpoint da fatia; a cópia operacional detalhada está em
 `docs/goal/autorizacao-permanente.md`.
 
 ## Regra de independência

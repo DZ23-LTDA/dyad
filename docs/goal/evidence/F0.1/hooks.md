@@ -1,0 +1,24 @@
+# Evidência dos hooks de proteção F0.1
+
+EVIDENCE: `pwsh -File scripts/enable-dz23-hooks.ps1` -> exit 0
+Resultado esperado: `core.hooksPath=.githooks`.
+
+EVIDENCE: hook com remote `https://github.com/dyad-sh/dyad.git` -> exit 1
+Resultado: push para o upstream original bloqueado.
+
+EVIDENCE: hook com remote `https://github.com/Dyad-Sh/dyad/` -> exit 1
+Resultado: URL normalizada e push para o upstream original bloqueado.
+
+EVIDENCE: hook com remote `origin` e destino `refs/heads/dz23/main` -> exit 1
+Resultado: integração direta em `dz23/main` bloqueada.
+
+EVIDENCE: hook com remote `origin`, destino `refs/heads/dz23/test` e
+`remote_sha` não ancestral -> exit 1
+Resultado: atualização não fast-forward bloqueada.
+
+EVIDENCE: hook com remote `origin`, destino `refs/heads/dz23/test` e
+`remote_sha` zero -> exit 0
+Resultado: branch própria nova permitida.
+
+O hook é versionado em `.githooks/pre-push`; cada checkout deve executar o
+script de ativação local. A configuração não altera o PATH nem o Git global.

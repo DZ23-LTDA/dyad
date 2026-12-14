@@ -8,10 +8,9 @@ EVIDENCE: git rev-parse HEAD -> exit 0
 Resultado: 35500f6c53e1d658e318c4360706e69bd7566c50
 
 EVIDENCE: git remote -v -> exit 0
-Resultado:
-origin https://github.com/DZ23-LTDA/dyad.git (fetch)
-origin https://github.com/DZ23-LTDA/dyad.git (push)
-upstream https://github.com/dyad-sh/dyad.git (fetch)
+Resultado (identidades canônicas, sem credenciais):
+origin github.com/DZ23-LTDA/dyad (fetch/push)
+upstream github.com/dyad-sh/dyad (fetch)
 upstream no_push (push disabled locally)
 
 EVIDENCE: git fetch upstream main -> exit 0

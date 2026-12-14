@@ -13,8 +13,8 @@ inventário e integração previstas no Goal.
 
 ## Decisão
 
-- `origin` do checkout do produto é `https://github.com/DZ23-LTDA/dyad.git`.
-- `upstream` é `https://github.com/dyad-sh/dyad.git`.
+- `origin` do checkout do produto é `github.com/DZ23-LTDA/dyad`.
+- `upstream` é `github.com/dyad-sh/dyad`.
 - `main` do fork permanece espelho do upstream.
 - O desenvolvimento DZ23 ocorre em branches `dz23/*`.
 - A branch base de integração é `dz23/main`.

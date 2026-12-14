@@ -4,7 +4,7 @@
 **Dono:** DZ23 (o titular da conta deste computador)
 **Origem:** autorização escrita do dono registrada fora do repositório em 14/12/2026.
 **Validade:** até o MVP atingir 10/10 conforme a seção 1 do `GOAL_COMPLETO.md`, ou até o dono revogar por escrito.
-**Fonte de verdade:** o arquivo original fora do checkout do produto; esta cópia é um registro sanitizado com hash conferido.
+**Fonte de verdade:** o arquivo original fora do checkout do produto; esta cópia é um registro sanitizado com hash conferido. O prefixo do hash da fonte é `C5A9C7F2`.
 
 ## O que está autorizado sem nova pergunta
 

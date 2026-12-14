@@ -6,7 +6,7 @@ runtime do Dyad e deve ser preservado durante ressincronizações.
 
 | Arquivos | Commit | Verificação | Revisão |
 |---|---|---|---|
-| `.githooks/pre-push`, `scripts/enable-dz23-hooks.ps1`, `scripts/test-dz23-hooks.sh` | intervalo até o candidato atual | `sh scripts/test-dz23-hooks.sh` | aguardando rodada final independente |
+| `.githooks/pre-push`, `scripts/enable-dz23-hooks.ps1`, `scripts/test-dz23-hooks.sh`, `.gitattributes` | `25fc7b3c` (candidato auditado) | `sh scripts/test-dz23-hooks.sh` | DeepSeek + Qwen aprovados; fechamento pós-auditoria |
 
 Quando um arquivo fora de `src/dz23/*` for alterado, registrar aqui:
 
